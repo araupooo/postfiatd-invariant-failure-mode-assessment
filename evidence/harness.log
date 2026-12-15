@@ -1,0 +1,77 @@
+case=all-pass result=ACCEPT tesSUCCESS invariants=24/24
+case=fee-negative result=REJECT tefINVARIANT_FAILED failed=TransactionFeeCheck not-in-ledger
+case=fee-over-specified result=REJECT tefINVARIANT_FAILED failed=TransactionFeeCheck not-in-ledger
+case=fee-less-than-specified-ok result=ACCEPT tesSUCCESS invariants=24/24
+case=xrp-created result=REJECT tecINVARIANT_FAILED failed=XRPNotCreated fee-claimed-only
+case=xrp-destroyed-fee-only result=ACCEPT tesSUCCESS invariants=24/24
+case=account-root-deleted result=REJECT tecINVARIANT_FAILED failed=AccountRootsNotDeleted fee-claimed-only
+case=deleted-with-objects result=REJECT tecINVARIANT_FAILED failed=AccountRootsDeletedClean fee-claimed-only
+case=delete-clean-ok result=ACCEPT tesSUCCESS invariants=24/24
+case=balance-negative result=REJECT tecINVARIANT_FAILED failed=XRPBalanceChecks fee-claimed-only
+case=balance-over-initial result=REJECT tecINVARIANT_FAILED failed=XRPBalanceChecks fee-claimed-only
+case=balance-boundary-ok result=ACCEPT tesSUCCESS invariants=24/24
+case=entry-type-mismatch result=REJECT tecINVARIANT_FAILED failed=LedgerEntryTypesMatch fee-claimed-only
+case=xrp-trustline result=REJECT tecINVARIANT_FAILED failed=NoXRPTrustLines fee-claimed-only
+case=deep-freeze-without-freeze result=REJECT tecINVARIANT_FAILED failed=NoDeepFreezeTrustLinesWithoutFreeze fee-claimed-only
+case=frozen-transfer result=REJECT tecINVARIANT_FAILED failed=TransfersNotFrozen fee-claimed-only
+case=bad-offer result=REJECT tecINVARIANT_FAILED failed=NoBadOffers fee-claimed-only
+case=zero-escrow result=REJECT tecINVARIANT_FAILED failed=NoZeroEscrow fee-claimed-only
+case=invalid-new-account result=REJECT tecINVARIANT_FAILED failed=ValidNewAccountRoot fee-claimed-only
+case=invalid-nft-page result=REJECT tecINVARIANT_FAILED failed=ValidNFTokenPage fee-claimed-only
+case=nft-count-mismatch result=REJECT tecINVARIANT_FAILED failed=NFTokenCountTracking fee-claimed-only
+case=invalid-clawback result=REJECT tecINVARIANT_FAILED failed=ValidClawback fee-claimed-only
+case=invalid-mpt result=REJECT tecINVARIANT_FAILED failed=ValidMPTIssuance fee-claimed-only
+case=invalid-permissioned-domain result=REJECT tecINVARIANT_FAILED failed=ValidPermissionedDomain fee-claimed-only
+case=invalid-permissioned-dex result=REJECT tecINVARIANT_FAILED failed=ValidPermissionedDEX fee-claimed-only
+case=invalid-amm result=REJECT tecINVARIANT_FAILED failed=ValidAMM fee-claimed-only
+case=unmodifiable-modified result=REJECT tecINVARIANT_FAILED failed=NoModifiedUnmodifiableFields fee-claimed-only
+case=invalid-pseudo-account result=REJECT tecINVARIANT_FAILED failed=ValidPseudoAccounts fee-claimed-only
+case=invalid-loan-broker result=REJECT tecINVARIANT_FAILED failed=ValidLoanBroker fee-claimed-only
+case=invalid-loan result=REJECT tecINVARIANT_FAILED failed=ValidLoan fee-claimed-only
+case=invalid-vault result=REJECT tecINVARIANT_FAILED failed=ValidVault fee-claimed-only
+case=multiple-failures-all-logged result=REJECT tecINVARIANT_FAILED failed=XRPNotCreated,XRPBalanceChecks,NoBadOffers fee-claimed-only
+case=fee-only-also-fails result=REJECT tefINVARIANT_FAILED failed=XRPNotCreated not-in-ledger
+case=tec-claim-then-invariant-fail result=REJECT tecINVARIANT_FAILED failed=NoZeroEscrow fee-claimed-only
+case=resource-exhaustion-10k-entries result=ACCEPT entries=10000 checkers=24 visits=240000
+case=amendment-gated-checker-modelled result=ACCEPT checker-set-fixed-24 amendment-gating-inside-checkers-modelled
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=5ac385d2a4451bb4ef37e4bd04ee284459093cc880b9d8b78e4bcedfba18e847 actual=f826945e056ce7c97dd616bd182e584868d52d2dda2e08e624a16075b2c90202 result=ABORT before-regeneration
+result case=account-root-deleted final=REJECT tecINVARIANT_FAILED failed=AccountRootsNotDeleted fee-claimed-only
+result case=all-pass final=ACCEPT tesSUCCESS invariants=24/24
+result case=amendment-gated-checker-modelled final=ACCEPT checker-set-fixed-24 amendment-gating-inside-checkers-modelled
+result case=bad-offer final=REJECT tecINVARIANT_FAILED failed=NoBadOffers fee-claimed-only
+result case=balance-boundary-ok final=ACCEPT tesSUCCESS invariants=24/24
+result case=balance-negative final=REJECT tecINVARIANT_FAILED failed=XRPBalanceChecks fee-claimed-only
+result case=balance-over-initial final=REJECT tecINVARIANT_FAILED failed=XRPBalanceChecks fee-claimed-only
+result case=deep-freeze-without-freeze final=REJECT tecINVARIANT_FAILED failed=NoDeepFreezeTrustLinesWithoutFreeze fee-claimed-only
+result case=delete-clean-ok final=ACCEPT tesSUCCESS invariants=24/24
+result case=deleted-with-objects final=REJECT tecINVARIANT_FAILED failed=AccountRootsDeletedClean fee-claimed-only
+result case=entry-type-mismatch final=REJECT tecINVARIANT_FAILED failed=LedgerEntryTypesMatch fee-claimed-only
+result case=fee-less-than-specified-ok final=ACCEPT tesSUCCESS invariants=24/24
+result case=fee-negative final=REJECT tefINVARIANT_FAILED failed=TransactionFeeCheck not-in-ledger
+result case=fee-only-also-fails final=REJECT tefINVARIANT_FAILED failed=XRPNotCreated not-in-ledger
+result case=fee-over-specified final=REJECT tefINVARIANT_FAILED failed=TransactionFeeCheck not-in-ledger
+result case=frozen-transfer final=REJECT tecINVARIANT_FAILED failed=TransfersNotFrozen fee-claimed-only
+result case=invalid-amm final=REJECT tecINVARIANT_FAILED failed=ValidAMM fee-claimed-only
+result case=invalid-clawback final=REJECT tecINVARIANT_FAILED failed=ValidClawback fee-claimed-only
+result case=invalid-loan final=REJECT tecINVARIANT_FAILED failed=ValidLoan fee-claimed-only
+result case=invalid-loan-broker final=REJECT tecINVARIANT_FAILED failed=ValidLoanBroker fee-claimed-only
+result case=invalid-mpt final=REJECT tecINVARIANT_FAILED failed=ValidMPTIssuance fee-claimed-only
+result case=invalid-new-account final=REJECT tecINVARIANT_FAILED failed=ValidNewAccountRoot fee-claimed-only
+result case=invalid-nft-page final=REJECT tecINVARIANT_FAILED failed=ValidNFTokenPage fee-claimed-only
+result case=invalid-permissioned-dex final=REJECT tecINVARIANT_FAILED failed=ValidPermissionedDEX fee-claimed-only
+result case=invalid-permissioned-domain final=REJECT tecINVARIANT_FAILED failed=ValidPermissionedDomain fee-claimed-only
+result case=invalid-pseudo-account final=REJECT tecINVARIANT_FAILED failed=ValidPseudoAccounts fee-claimed-only
+result case=invalid-vault final=REJECT tecINVARIANT_FAILED failed=ValidVault fee-claimed-only
+result case=manifest-tamper final=ABORT before-regeneration
+result case=multiple-failures-all-logged final=REJECT tecINVARIANT_FAILED failed=XRPNotCreated,XRPBalanceChecks,NoBadOffers fee-claimed-only
+result case=nft-count-mismatch final=REJECT tecINVARIANT_FAILED failed=NFTokenCountTracking fee-claimed-only
+result case=resource-exhaustion-10k-entries final=ACCEPT entries=10000 checkers=24 visits=240000
+result case=shrunk-manifest final=ABORT before-regeneration
+result case=tec-claim-then-invariant-fail final=REJECT tecINVARIANT_FAILED failed=NoZeroEscrow fee-claimed-only
+result case=unmodifiable-modified final=REJECT tecINVARIANT_FAILED failed=NoModifiedUnmodifiableFields fee-claimed-only
+result case=xrp-created final=REJECT tecINVARIANT_FAILED failed=XRPNotCreated fee-claimed-only
+result case=xrp-destroyed-fee-only final=ACCEPT tesSUCCESS invariants=24/24
+result case=xrp-trustline final=REJECT tecINVARIANT_FAILED failed=NoXRPTrustLines fee-claimed-only
+result case=zero-escrow final=REJECT tecINVARIANT_FAILED failed=NoZeroEscrow fee-claimed-only
+harness=PASS
